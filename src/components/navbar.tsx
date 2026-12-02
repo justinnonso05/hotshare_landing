@@ -58,12 +58,6 @@ export function Navbar() {
 
         <div className="flex items-center gap-2.5">
           <Link
-            href="/changelog"
-            className="md:hidden rounded-full bg-[#f4f4f5] px-3.5 py-2 text-xs font-semibold text-[#141212] hover:bg-[#e4e4e7] transition-colors"
-          >
-            Changelog
-          </Link>
-          <Link
             href="/#downloads"
             className="inline-flex items-center gap-2 rounded-full bg-[#141212] px-4 py-2 text-xs sm:text-sm font-semibold text-white transition-colors hover:bg-[#272424]"
           >

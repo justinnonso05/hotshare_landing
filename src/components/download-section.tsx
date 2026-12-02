@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { motion } from "framer-motion";
-import { ArrowDownToLine, CheckCircle2, Shield } from "lucide-react";
+import { ArrowDownToLine, CheckCircle2 } from "lucide-react";
 import { ReleaseAsset, ReleaseEntry } from "@/data/releases";
 import { AndroidAnimatedIcon, WindowsAnimatedIcon } from "@/components/os-icons";
 
@@ -40,8 +40,7 @@ export function DownloadSection({ latestRelease }: DownloadSectionProps) {
           </h2>
         </div>
         <p className="max-w-md text-sm text-[#52525b]">
-          Self-contained builds with zero external runtime dependencies. Verified directly
-          from {latestRelease.tag} ({latestRelease.date}).
+          Choose your device below to download HotShare ({latestRelease.tag}).
         </p>
       </div>
 
@@ -102,12 +101,11 @@ export function DownloadSection({ latestRelease }: DownloadSectionProps) {
 
               <div className="mt-8 flex items-center justify-between border-t border-black/[0.06] pt-5">
                 <div className="flex flex-col gap-0.5">
-                  <span className="font-mono-tech text-xs font-medium text-[#141212]">
-                    {asset.fileName}
+                  <span className="text-xs font-semibold text-[#141212]">
+                    {isWindows ? "PC Installer" : "Android App"}
                   </span>
-                  <span className="inline-flex items-center gap-1.5 text-[11px] text-[#71717a]">
-                    <Shield className="h-3 w-3 text-[#16a34a]" />
-                    Direct signed release asset
+                  <span className="text-[11px] text-[#71717a]">
+                    {asset.sizeLabel ? `${asset.sizeLabel} • Free` : "Free download"}
                   </span>
                 </div>
 
@@ -125,11 +123,11 @@ export function DownloadSection({ latestRelease }: DownloadSectionProps) {
               <div className="mt-4 flex items-center gap-4 text-[11px] text-[#71717a]">
                 <span className="inline-flex items-center gap-1">
                   <CheckCircle2 className="h-3 w-3 text-[#16a34a]" />
-                  Offline installer
+                  Works completely offline
                 </span>
                 <span className="inline-flex items-center gap-1">
                   <CheckCircle2 className="h-3 w-3 text-[#16a34a]" />
-                  Zero telemetry
+                  No account required
                 </span>
               </div>
             </motion.a>

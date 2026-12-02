@@ -75,8 +75,8 @@ export async function getReleases(): Promise<ReleaseEntry[]> {
             winAsset?.browser_download_url ??
             `https://github.com/${GITHUB_REPO}/releases/download/${gh.tag_name}/HotShare-Setup-x64.exe`,
           sizeLabel: winAsset ? formatSizeMb(winAsset.size) : "~24 MB",
-          compatibility: "Windows 10 / 11 (64-bit)",
-          notes: "Bundled Visual C++ runtime and Explorer Send-To integration.",
+          compatibility: "Windows 10 & 11",
+          notes: "Simple one-click installer for your PC. Ready to use right after setup.",
         },
         {
           platform: "android",
@@ -85,8 +85,8 @@ export async function getReleases(): Promise<ReleaseEntry[]> {
             apkAsset?.browser_download_url ??
             `https://github.com/${GITHUB_REPO}/releases/download/${gh.tag_name}/app-release.apk`,
           sizeLabel: apkAsset ? formatSizeMb(apkAsset.size) : "~62 MB",
-          compatibility: "Android 10.0+ (Universal APK)",
-          notes: "Universal APK supporting ARM64, ARMv7, and x86_64 devices.",
+          compatibility: "Android 10 and newer",
+          notes: "Single app download that works on virtually any modern Android phone or tablet.",
         },
       ];
 

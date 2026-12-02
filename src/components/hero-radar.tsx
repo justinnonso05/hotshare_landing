@@ -13,8 +13,10 @@ interface HeroRadarProps {
 export function HeroRadar({ latestTag }: HeroRadarProps) {
   return (
     <section className="relative overflow-hidden bg-white border-b border-black/[0.05]">
-      {/* Interactive School-of-Fish Particle Canvas */}
-      <CursorParticles />
+      {/* Interactive School-of-Fish Particle Canvas (Desktop only) */}
+      <div className="pointer-events-none absolute inset-0 hidden md:block">
+        <CursorParticles />
+      </div>
 
       <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center px-4 pt-24 pb-28 text-center sm:px-6 lg:pt-32 lg:pb-36">
         <motion.div
